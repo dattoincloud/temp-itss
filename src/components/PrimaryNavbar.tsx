@@ -141,7 +141,7 @@ export function PrimaryNavbar({
         type={activeView === 'contacts' ? 'primary' : 'text'}
         shape="circle"
         size="large"
-        onClick={() => navigate('/chat')}
+        onClick={() => navigate('/contacts')}
         className={`w-12 h-12 mb-3 ${activeView === 'contacts'
           ? 'bg-purple-600 hover:bg-purple-700 text-white'
           : 'text-purple-300 hover:bg-purple-800 hover:text-white'

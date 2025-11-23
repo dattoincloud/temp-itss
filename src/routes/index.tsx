@@ -50,6 +50,10 @@ export const routes: RouteObject[] = [
         element: <ChatPage />
       },
       {
+        path: 'contacts',
+        element: <ChatPage />
+      },
+      {
         path: 'teachers',
         element: <TeachersPage />
       },
