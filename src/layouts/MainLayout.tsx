@@ -1,12 +1,12 @@
 import React, { ReactNode, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { PrimaryNavbar } from '../components/PrimaryNavbar';
 import { SecondarySidebar } from '../components/SecondarySidebar';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { translations } from '../translations';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { mockGroups, mockTeachers } from '../data/mockData';
+import { mockGroups, mockTeachers, mockFriendRequests } from '../data/mockData';
 import { Toaster } from '../components/ui/sonner';
 
 interface MainLayoutProps {
