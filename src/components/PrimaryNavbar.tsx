@@ -115,7 +115,7 @@ export function PrimaryNavbar({
         type={activeView === 'home' ? 'primary' : 'text'}
         shape="circle"
         size="large"
-        onClick={() => onViewChange('home')}
+        onClick={() => navigate('/')}
         className={`w-12 h-12 mb-3 ${activeView === 'home'
           ? 'bg-purple-600 hover:bg-purple-700 text-white'
           : 'text-purple-300 hover:bg-purple-800 hover:text-white'
@@ -128,7 +128,7 @@ export function PrimaryNavbar({
         type={activeView === 'chat' ? 'primary' : 'text'}
         shape="circle"
         size="large"
-        onClick={() => onViewChange('chat')}
+        onClick={() => navigate('/chat')}
         className={`w-12 h-12 mb-3 ${activeView === 'chat'
           ? 'bg-purple-600 hover:bg-purple-700 text-white'
           : 'text-purple-300 hover:bg-purple-800 hover:text-white'
@@ -141,7 +141,7 @@ export function PrimaryNavbar({
         type={activeView === 'contacts' ? 'primary' : 'text'}
         shape="circle"
         size="large"
-        onClick={() => onViewChange('contacts')}
+        onClick={() => navigate('/chat')}
         className={`w-12 h-12 mb-3 ${activeView === 'contacts'
           ? 'bg-purple-600 hover:bg-purple-700 text-white'
           : 'text-purple-300 hover:bg-purple-800 hover:text-white'
@@ -154,7 +154,7 @@ export function PrimaryNavbar({
         type={activeView === 'notifications' ? 'primary' : 'text'}
         shape="circle"
         size="large"
-        onClick={onViewNotifications}
+        onClick={() => navigate('/notifications')}
         className={`w-12 h-12 mb-3 relative ${activeView === 'notifications'
           ? 'bg-purple-600 hover:bg-purple-700 text-white'
           : 'text-purple-300 hover:bg-purple-800 hover:text-white'
