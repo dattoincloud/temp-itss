@@ -52,7 +52,13 @@ export function PrimaryNavbar({
   unreadNotificationsCount,
   language
 }: PrimaryNavbarProps) {
+  const navigate = useNavigate();
   const t = translations[language];
+
+  const handleLogout = () => {
+    onLogout();
+    navigate('/login');
+  };
 
   const menuItems = [
     {
@@ -79,7 +85,7 @@ export function PrimaryNavbar({
       key: 'logout',
       label: t.logout,
       icon: <LogoutOutlined />,
-      onClick: onLogout,
+      onClick: handleLogout,
       danger: true
     }
   ];
