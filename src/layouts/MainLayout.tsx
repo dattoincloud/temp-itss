@@ -16,6 +16,7 @@ interface MainLayoutProps {
 export function MainLayout({ showSecondarySidebar = false }: MainLayoutProps) {
   const { currentUser, logout, notifications, friends, friendRequests } = useAuth();
   const { language, toggleLanguage } = useLanguage();
+  const location = useLocation();
   const [selectedProfile, setSelectedProfile] = useState(null);
   const [isAddFriendModalOpen, setIsAddFriendModalOpen] = useState(false);
   const [isCreateGroupModalOpen, setIsCreateGroupModalOpen] = useState(false);
@@ -23,6 +24,21 @@ export function MainLayout({ showSecondarySidebar = false }: MainLayoutProps) {
   const [isViewingProfile, setIsViewingProfile] = useState(false);
 
   const t = translations[language];
+
+  // Determine active view based on current route
+  const getActiveView = () => {
+    const path = location.pathname;
+    if (path === '/') return 'home';
+    if (path.startsWith('/chat')) return 'chat';
+    if (path === '/teachers') return 'all-teachers';
+    if (path === '/groups') return 'all-groups';
+    if (path === '/notifications') return 'notifications';
+    if (path === '/contacts') return 'contacts';
+    return 'home';
+  };
+
+  const activeView = getActiveView();
+  const showSecondarySidebarForChat = activeView === 'chat' || activeView === 'contacts';
 
   if (!currentUser) {
     return null;
@@ -34,7 +50,7 @@ export function MainLayout({ showSecondarySidebar = false }: MainLayoutProps) {
         {/* Primary Navbar */}
         <PrimaryNavbar
           user={currentUser}
-          activeView="home"
+          activeView={activeView as 'home' | 'chat' | 'contacts' | 'all-teachers' | 'all-groups' | 'notifications' | 'admin'}
           onViewChange={() => {}}
           onViewProfile={() => setIsViewingProfile(true)}
           onEditProfile={() => setIsEditingProfile(true)}
@@ -45,13 +61,13 @@ export function MainLayout({ showSecondarySidebar = false }: MainLayoutProps) {
         />
 
         {/* Secondary Sidebar */}
-        {showSecondarySidebar && (
+        {showSecondarySidebarForChat && (
           <SecondarySidebar
-            view="chat"
+            view={activeView as 'chat' | 'contacts'}
             language={language}
             friends={friends}
             groups={mockGroups}
-            friendRequests={friendRequests}
+            friendRequests={mockFriendRequests}
             onSelectChat={() => {}}
             onSelectGroup={() => {}}
             onAddFriend={() => setIsAddFriendModalOpen(true)}
